@@ -1,0 +1,151 @@
+/* My Account → Saved designs */
+.photobook-saved-designs .photobook-design {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.photobook-saved-designs .photobook-design img {
+	width: 64px;
+	height: 64px;
+	object-fit: cover;
+	border-radius: 4px;
+	flex: 0 0 auto;
+}
+
+.photobook-saved-designs .photobook-design-actions {
+	text-align: right;
+}
+
+.photobook-saved-designs .photobook-design-actions form {
+	display: inline-block;
+	margin: 0 6px 6px 0;
+}
+
+.photobook-saved-designs .photobook-design-actions .button {
+	white-space: nowrap;
+	margin: 0 6px 6px 0;
+}
+
+@media (max-width: 768px) {
+	.photobook-saved-designs .photobook-design-actions {
+		text-align: left;
+	}
+}
+
+/* Base: never fall back to the browser's default grey button. */
+.photobook-personalise-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: .4em;
+	width: auto;
+	max-width: 100%;
+	cursor: pointer;
+	text-align: center;
+	text-decoration: none;
+	white-space: nowrap;
+	vertical-align: middle;
+	box-sizing: border-box;
+	transition: filter .15s ease, opacity .15s ease;
+}
+
+/* Fallback look when there is no "Add to cart" button to copy from (e.g. shortcode on a landing page). */
+.photobook-personalise-btn:not(.photobook-matched):not(.wp-element-button) {
+	padding: .75em 1.5em;
+	border: 1px solid currentColor;
+	border-radius: 4px;
+	background: #111;
+	color: #fff;
+	font: inherit;
+	line-height: 1.2;
+}
+
+.photobook-personalise-btn.photobook-matched:hover,
+.photobook-personalise-btn.photobook-matched:focus-visible {
+	filter: brightness(.9);
+}
+
+.photobook-personalise-btn.photobook-hidden {
+	display: none !important;
+}
+
+/* Photobook products: hide the normal "Add to cart" and quantity while the Personalise button is shown.
+   CSS hides them at once (no flash); frontend.js does the same for the blocks and older browsers. */
+form.cart:has(.photobook-personalise-btn[data-hide-add-to-cart="1"]:not(.photobook-hidden)) .single_add_to_cart_button,
+form.cart:has(.photobook-personalise-btn[data-hide-add-to-cart="1"]:not(.photobook-hidden)) .quantity,
+.photobook-atc-hidden {
+	display: none !important;
+}
+
+/* Alone in the row: no gap on the left, full row in grid layouts. */
+.photobook-personalise-btn.photobook-solo {
+	margin: 0 !important;
+	grid-column: 1 / -1 !important;
+	justify-self: start;
+}
+
+/* Classic themes: sits next to "Add to cart". */
+.woocommerce div.product form.cart .photobook-personalise-btn,
+form.cart .photobook-personalise-btn {
+	margin: 0 0 0 10px;
+	float: none;
+}
+
+/* WooCommerce "Add to Cart Form" block (block themes): it uses a grid, put the button in the 3rd column
+   and keep the "Add to cart" column only as wide as its button. */
+.wp-block-woocommerce-add-to-cart-form form.cart:has(> .photobook-personalise-btn),
+.wp-block-woocommerce-add-to-cart-form .variations_button:has(> .photobook-personalise-btn) {
+	grid-template-columns: min-content max-content 1fr;
+}
+
+.woocommerce div.product .wp-block-woocommerce-add-to-cart-form form.cart > .photobook-personalise-btn,
+.wp-block-woocommerce-add-to-cart-form form.cart > .photobook-personalise-btn,
+.wp-block-woocommerce-add-to-cart-form .variations_button > .photobook-personalise-btn {
+	grid-column: 3 / 4;
+	justify-self: start;
+	align-self: stretch;
+	margin: 0 0 0 .5em;
+}
+
+/* WooCommerce "Add to Cart + Options" block: the button is moved into the flex row by JS. */
+.wc-block-add-to-cart-with-options .photobook-personalise-btn {
+	margin: 0;
+	align-self: stretch;
+}
+
+.wc-block-add-to-cart-with-options .wp-block-group:has(> .photobook-personalise-btn) {
+	flex-wrap: wrap;
+}
+
+/* Not enough room next to "Add to cart" (narrow columns): JS adds .photobook-wrapped,
+   the button then starts on its own line, aligned left, with space above. */
+.woocommerce div.product form.cart .photobook-personalise-btn.photobook-wrapped,
+.woocommerce div.product .wp-block-woocommerce-add-to-cart-form form.cart > .photobook-personalise-btn.photobook-wrapped,
+form.cart .photobook-personalise-btn.photobook-wrapped,
+.wp-block-woocommerce-add-to-cart-form form.cart > .photobook-personalise-btn.photobook-wrapped,
+.wp-block-woocommerce-add-to-cart-form .variations_button > .photobook-personalise-btn.photobook-wrapped,
+.wc-block-add-to-cart-with-options .photobook-personalise-btn.photobook-wrapped {
+	margin: 10px 0 0;
+	grid-column: 1 / -1;
+	justify-self: start;
+	/* Block-level so it clears floated quantity/"Add to cart" in classic themes. */
+	display: flex;
+	width: fit-content;
+	clear: both;
+}
+
+@media (max-width: 600px) {
+	.woocommerce div.product form.cart .photobook-personalise-btn,
+	.woocommerce div.product .wp-block-woocommerce-add-to-cart-form form.cart > .photobook-personalise-btn,
+	form.cart .photobook-personalise-btn,
+	.wp-block-woocommerce-add-to-cart-form form.cart > .photobook-personalise-btn,
+	.wp-block-woocommerce-add-to-cart-form .variations_button > .photobook-personalise-btn,
+	.wc-block-add-to-cart-with-options .photobook-personalise-btn {
+		display: flex;
+		width: 100%;
+		margin: 10px 0 0;
+		grid-column: 1 / -1;
+		flex-basis: 100%;
+	}
+}

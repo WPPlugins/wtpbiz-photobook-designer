@@ -1,0 +1,14 @@
+/* Photobook full-screen editor page. */
+html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #fff; }
+#photobook-editor { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+#photobook-overlay { position: fixed; inset: 0; z-index: 10; display: none; align-items: center; justify-content: center; flex-direction: column; gap: 14px; background: rgba(255, 255, 255, .85); font: 16px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #1d2327; text-align: center; padding: 16px; }
+#photobook-overlay.is-visible { display: flex; }
+#photobook-overlay .pb-spinner { width: 36px; height: 36px; border: 3px solid #ddd; border-top-color: #555; border-radius: 50%; animation: pb-spin .8s linear infinite; }
+#photobook-overlay.is-error .pb-spinner { display: none; }
+#photobook-overlay button { padding: 8px 16px; cursor: pointer; }
+#photobook-overlay .pb-login { display: inline-block; padding: 10px 18px; background: #3c2a5c; color: #fff; border-radius: 6px; text-decoration: none; }
+#photobook-overlay .pb-login[hidden] { display: none; }
+#photobook-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 11; max-width: calc(100% - 32px); padding: 12px 18px; border-radius: 6px; background: #1d2327; color: #fff; font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; box-shadow: 0 4px 16px rgba(0, 0, 0, .2); }
+#photobook-toast.is-error { background: #b32d2e; }
+#photobook-toast[hidden] { display: none; }
+@keyframes pb-spin { to { transform: rotate(360deg); } }
